@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://air-balloons.hostingvibe.ru/sitemap.xml
