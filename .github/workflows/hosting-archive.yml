@@ -20,9 +20,9 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Build production site
-        run: npm run build
-      - name: Publish ready-to-upload site files
+      - name: Build production site for root domain
+        run: npm run build -- --base=/
+      - name: Publish ready-to-deploy site files
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
