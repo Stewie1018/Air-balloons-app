@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages and prepare VibeHosting
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -28,13 +28,6 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
-      - name: Commit production build for external hosting
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f dist
-          git diff --cached --quiet || git commit -m "Prepare production build for external hosting"
-          git push
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
